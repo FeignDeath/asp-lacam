@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.16)
 project(lacam-project CXX)
 
+# for clangd
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 add_subdirectory(./lacam3)
 add_subdirectory(./third_party/argparse)
 
