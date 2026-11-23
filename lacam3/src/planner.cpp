@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <iostream>
+#include <string>
 
 bool Planner::FLG_SWAP = true;
 bool Planner::FLG_STAR = true;
@@ -16,6 +17,7 @@ float Planner::RANDOM_INSERT_PROB2 = 0.01;
 bool Planner::FLG_RANDOM_INSERT_INIT_NODE = false;
 float Planner::RECURSIVE_RATE = 0.2;
 double Planner::RECURSIVE_TIME_LIMIT = 1000;
+std::string Planner::ASP_ENCODING = "";
 
 std::string Planner::MSG;
 int Planner::CHECKPOINTS_DURATION = 5000;
