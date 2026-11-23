@@ -16,6 +16,7 @@
  */
 #pragma once
 
+#include <string>
 #include "dist_table.hpp"
 #include "graph.hpp"
 #include "heuristic.hpp"
@@ -77,6 +78,7 @@ struct Planner {
   static bool FLG_RANDOM_INSERT_INIT_NODE;
   static float RECURSIVE_RATE;
   static double RECURSIVE_TIME_LIMIT;
+  static std::string ASP_ENCODING;
 
   // for logging
   static int CHECKPOINTS_DURATION;
