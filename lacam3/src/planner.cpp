@@ -57,6 +57,7 @@ Planner::~Planner()
   if (heuristic != nullptr) delete heuristic;
   if (scatter != nullptr) delete scatter;
   for (auto &pibt : pibts) delete pibt;
+  if (asp != nullptr) delete asp;
   if (delete_dist_table_after_used) delete D;
 }
 
@@ -209,6 +210,13 @@ Solution Planner::backtrack(HNode *H)
 
 bool Planner::set_new_config(HNode *H, LNode *L, Config &Q_to)
 {
+  // ASP loop, only one encoding
+  if (!ASP_ENCODING.empty()) {
+    // set constraints
+    for (auto d = 0; d < L->depth; ++d) Q_to[L->who[d]] = L->where[d];
+    return asp->set_new_config(H->C, Q_to, H->order);
+  }
+
   // worker-id, time -> configuration
   auto Q_cands = std::vector<Config>(PIBT_NUM, Config(N, nullptr));
   auto f_vals = std::vector<int>(PIBT_NUM, INT_MAX);
@@ -304,8 +312,12 @@ void Planner::set_scatter()
 
 void Planner::set_pibt()
 {
-  for (auto k = 0; k < PIBT_NUM; ++k) {
-    pibts.emplace_back(new PIBT(ins, D, k + seed, FLG_SWAP, scatter));
+  if (!ASP_ENCODING.empty()) {
+    asp = new ASP(ins, ASP_ENCODING, D, scatter);
+  } else {
+    for (auto k = 0; k < PIBT_NUM; ++k) {
+      pibts.emplace_back(new PIBT(ins, D, k + seed, FLG_SWAP, scatter));
+    }
   }
 }
 
