@@ -8,3 +8,6 @@ target_include_directories(${PROJECT_NAME} INTERFACE ./include)
 
 find_package(Threads REQUIRED)
 target_link_libraries(${PROJECT_NAME} PUBLIC Threads::Threads)
+
+find_package(Clingo REQUIRED)
+target_link_libraries(${PROJECT_NAME} PUBLIC libclingo)
