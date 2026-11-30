@@ -17,6 +17,7 @@
 #pragma once
 
 #include <string>
+#include "asp.hpp"
 #include "dist_table.hpp"
 #include "graph.hpp"
 #include "heuristic.hpp"
@@ -50,6 +51,7 @@ struct Planner {
 
   // configuration generator
   std::vector<PIBT *> pibts;
+  ASP* asp = nullptr;
 
   // for refiner
   int seed_refiner;
