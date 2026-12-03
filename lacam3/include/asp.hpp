@@ -1,4 +1,5 @@
 #pragma once
+#include <clingo.hh>
 #include <string>
 #include "dist_table.hpp"
 #include "graph.hpp"
@@ -26,4 +27,8 @@ struct ASP {
 
   bool set_new_config(const Config &Q_from, Config &Q_to,
                       const std::vector<int> &order);
+  private:
+    void ground_function(Clingo::Location const &loc, char const *name,
+                          Clingo::SymbolSpan args,
+                          Clingo::SymbolSpanCallback report);
 };
