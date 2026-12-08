@@ -21,5 +21,6 @@ cand(A,P) :- position(A,P).
 % #maximize { 1@2,A : next(A,V), scatter_next(A,V) }.
 #minimize { @dist(A,V)@1,A : next(A,V) }.
 
-#show next/2.
+% #show next/2.
 #show dist(A,V,N) : cand(A,V), N = @dist(A,V).
+#show order(A,@order(A)) : agent(A).

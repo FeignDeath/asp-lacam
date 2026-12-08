@@ -34,6 +34,13 @@ void ASP::ground_function(Clingo::Location const &, char const *name, Clingo::Sy
     auto agent = args[0].number();
     report({Clingo::Number(rank[agent])});
   }
+  if (std::strcmp(name, "neigh") == 0 && args.size() == 1) {
+    auto position = args[0].number();
+    Clingo::SymbolVector neigh;
+    for (auto const &v : ins->G->V[position]->neighbor)
+      neigh.emplace_back(Clingo::Number(v->id));
+    report(neigh);
+  }
 }
 
 bool ASP::set_new_config(const Config &Q_from, Config &Q_to,
@@ -52,9 +59,6 @@ bool ASP::set_new_config(const Config &Q_from, Config &Q_to,
   for (int i = 0; i < N; ++i) {
     facts << "agent(" << i << ").";
     facts << "position(" << i << "," << Q_from[i]->id << ").";
-    for (size_t j = 0; j < Q_from[i]->neighbor.size(); ++j) {
-      facts << "neigh(" << i << "," << Q_from[i]->neighbor[j]->id << ").";
-    }
     if (Q_to[i] != nullptr)
       facts << "fixed(" << i << "," << Q_to[i]->id << ").";
     facts << "\n";
@@ -84,11 +88,13 @@ bool ASP::set_new_config(const Config &Q_from, Config &Q_to,
   if (!found) return false;  // UNSAT
 
   for (auto const &atom : symbols) {
+    std::cout << atom << " ";
     if (atom.match("next", 2)) {
       Q_to[atom.arguments()[0].number()] =
           ins->G->V[atom.arguments()[1].number()];
     }
   }
+  std::cout << std::endl;
 
   for (int i = 0; i < N; ++i)  // safety: undecided agents stay put
     if (Q_to[i] == nullptr) Q_to[i] = Q_from[i];
