@@ -88,13 +88,11 @@ bool ASP::set_new_config(const Config &Q_from, Config &Q_to,
   if (!found) return false;  // UNSAT
 
   for (auto const &atom : symbols) {
-    std::cout << atom << " ";
     if (atom.match("next", 2)) {
       Q_to[atom.arguments()[0].number()] =
           ins->G->V[atom.arguments()[1].number()];
     }
   }
-  std::cout << std::endl;
 
   for (int i = 0; i < N; ++i)  // safety: undecided agents stay put
     if (Q_to[i] == nullptr) Q_to[i] = Q_from[i];
