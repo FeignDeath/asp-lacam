@@ -9,7 +9,6 @@
 
 struct ASP {
   const Instance *ins;
-  std::mt19937 MT;
 
   // solver utils
   const int N;  // number of agents
@@ -18,6 +17,9 @@ struct ASP {
 
   // scatter
   Scatter *scatter;
+
+  // order
+  std::vector<int> rank;  // rank[agent] = position in order, 0 = highest priority
 
   // asp
   const std::string encoding;
