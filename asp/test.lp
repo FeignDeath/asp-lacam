@@ -1,5 +1,5 @@
 % candidate moves: neighbors or stay
-cand(A,V) :- neigh(A,V).
+cand(A,@neigh(P)) :- position(A,P).
 cand(A,P) :- position(A,P).
 
 % each agent picks exactly one next vertex
@@ -21,6 +21,6 @@ cand(A,P) :- position(A,P).
 % #maximize { 1@2,A : next(A,V), scatter_next(A,V) }.
 #minimize { @dist(A,V)@1,A : next(A,V) }.
 
-% #show next/2.
-#show dist(A,V,N) : cand(A,V), N = @dist(A,V).
-#show order(A,@order(A)) : agent(A).
+#show next/2.
+% #show dist(A,V,N) : cand(A,V), N = @dist(A,V).
+% #show order(A,@order(A)) : agent(A).
