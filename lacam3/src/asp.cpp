@@ -30,11 +30,19 @@ void ASP::ground_function(Clingo::Location const &, char const *name, Clingo::Sy
       }
     }
   }
+  if (std::strcmp(name, "order") == 0 && args.size() == 1) {
+    auto agent = args[0].number();
+    report({Clingo::Number(rank[agent])});
+  }
 }
 
 bool ASP::set_new_config(const Config &Q_from, Config &Q_to,
                           const std::vector<int> &order)
 {
+  // prepare order
+  rank.assign(N, 0);
+  for (int r = 0; r < N; ++r) rank[order[r]] = r;
+
   // setup control
   Clingo::Control ctl{{"--models=0", "--opt-mode=optN"}};
 
