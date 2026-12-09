@@ -1,9 +1,13 @@
 # Goals
 Trying to get LACAM to work with ASP. Current goals:
 - try different asp encodings
+  - simulate PIBT (priorities+distance)
+  - sum of cost
+  - reasoning about space around agent
+  - reasoning about past states
+
   - get rid of priorities
   - sum of remainder distance as cost? (kinda priorities)
-  - manhattan distance not precomputing
   - maybe better reasoning of space around an agent
   - maybe reasoning about past states
   - split instances?
