@@ -10,6 +10,9 @@
 struct ASP {
   const Instance *ins;
 
+  // flags
+  inline static bool ONESHOT = false;
+
   // solver utils
   const int N;  // number of agents
   const int V_size;

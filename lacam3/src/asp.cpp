@@ -51,7 +51,7 @@ bool ASP::set_new_config(const Config &Q_from, Config &Q_to,
   for (int r = 0; r < N; ++r) rank[order[r]] = r;
 
   // setup control
-  Clingo::Control ctl{{"--models=0", "--opt-mode=optN"}};
+  Clingo::Control ctl{{"--models=0", "--opt-mode=optN", "--stats=2"}};
 
   // load set facts
   std::ostringstream facts;
@@ -85,7 +85,43 @@ bool ASP::set_new_config(const Config &Q_from, Config &Q_to,
     // optimization: stop as soon as optimality is proven
     if (model.optimality_proven()) break;
   }
-  if (!found) return false;  // UNSAT
+
+  if (ONESHOT) {
+    handle.cancel();  // stop search (we broke out early)
+    handle.get();     // wait until solving is fully finished
+    if (!found) {
+      std::cout << "UNSATISFIABLE" << std::endl;
+    }
+    for (auto const &atom : symbols) std::cout << atom << " ";
+    std::cout << std::endl;
+
+    std::vector<std::tuple<Clingo::Statistics, std::string, int>> stack;
+    stack.emplace_back(ctl.statistics(), "", -1);
+    while (!stack.empty()) {
+      auto [s, key, lvl] = stack.back();
+      stack.pop_back();
+      std::string ind(lvl > 0 ? lvl * 2 : 0, ' ');
+      if (s.type() == Clingo::StatisticsType::Value) {
+        std::cout << ind << key << " = " << s.value() << "\n";
+      } else if (s.type() == Clingo::StatisticsType::Map) {
+        if (!key.empty()) std::cout << ind << key << ":\n";
+        std::vector<std::string> keys;
+        for (auto const &k : s.keys()) keys.emplace_back(k);
+        for (auto it = keys.rbegin(); it != keys.rend(); ++it)
+          stack.emplace_back(s[it->c_str()], *it, lvl + 1);
+      } else if (s.type() == Clingo::StatisticsType::Array) {
+        if (!key.empty()) std::cout << ind << key << ":\n";
+        for (size_t i = s.size(); i-- > 0;)
+          stack.emplace_back(s[i], "[" + std::to_string(i) + "]", lvl + 1);
+      }
+    }
+
+    std::exit(0);
+  }
+
+  if (!found) {
+    return false;  // UNSAT
+  }
 
   for (auto const &atom : symbols) {
     if (atom.match("next", 2)) {
