@@ -83,6 +83,10 @@ int main(int argc, char *argv[])
   program.add_argument("--asp")
       .help("set the asp encoding to use instead of PIBT")
       .default_value(std::string(""));
+  program.add_argument("--oneshot")
+      .help("with --asp runs one instance and returns stats (for debugging)")
+      .default_value(false)
+      .implicit_value(true);
   try {
     program.parse_known_args(argc, argv);
   } catch (const std::runtime_error &err) {
@@ -135,6 +139,7 @@ int main(int argc, char *argv[])
   Planner::CHECKPOINTS_DURATION =
       std::stof(program.get<std::string>("checkpoints-duration")) * 1000;
   Planner::ASP_ENCODING = program.get<std::string>("asp");
+  ASP::ONESHOT = program.get<bool>("oneshot") && !Planner::ASP_ENCODING.empty();
   DistTable::FLG_MULTI_THREAD = Planner::FLG_MULTI_THREAD;
 
   // solve
