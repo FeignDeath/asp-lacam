@@ -86,6 +86,7 @@ bool ASP::set_new_config(const Config &Q_from, Config &Q_to,
     if (model.optimality_proven()) break;
   }
 
+  // Behavior to output stats and shown atoms on --oneshot
   if (ONESHOT) {
     handle.cancel();  // stop search (we broke out early)
     handle.get();     // wait until solving is fully finished
