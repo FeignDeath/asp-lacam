@@ -1,21 +1,23 @@
 # Goals
 Trying to get LACAM to work with ASP. Current goals:
 - try different asp encodings
-  - simulate PIBT (priorities+distance)
-  - sum of cost
-  - reasoning about space around agent
-  - reasoning about past states
+  [] simulate PIBT (priorities+distance)
+    [x] via minimize
+    [] via heuristic
+  [] sum of cost
+  [] reasoning about space around agent
+  [] reasoning about past states
 
   - get rid of priorities
   - sum of remainder distance as cost? (kinda priorities)
   - maybe better reasoning of space around an agent
   - maybe reasoning about past states
   - split instances?
-- flag having asp as the low level node
-- compare to PIBT
-  - maybe in a skipgringo fassion
-- adapt for flatland
-- maybe do asp refiner
+[] flag having asp as the low level node
+[] compare to PIBT
+  [] maybe in a skipgringo fassion
+[] adapt for flatland
+[] maybe do asp refiner
 
 # Setup
 
@@ -57,6 +59,9 @@ This project creates an option, to replace PIBT with asp. To that end an encodin
 - `position/2`
   - agent A
   - agent A's current position as cell id
+- `fixed/2`
+  - agent A
+  - agent A's next position predetermined by high level constraints
 
 ## Outputs
 - `next/2`
