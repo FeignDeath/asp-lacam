@@ -1,5 +1,7 @@
 # Goals
 Trying to get LACAM to work with ASP. Current goals:
+- [x] oneshot debugging
+- [ ] integrate Clingo Info with -v
 - try different asp encodings
   - [ ] simulate PIBT (priorities+distance)
     - [x] via minimize
