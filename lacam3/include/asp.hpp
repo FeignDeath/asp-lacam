@@ -12,6 +12,7 @@ struct ASP {
 
   // flags
   inline static bool ONESHOT = false;
+  inline static std::string HEURISTIC = "";
 
   // solver utils
   const int N;  // number of agents

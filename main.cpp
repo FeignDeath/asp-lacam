@@ -80,8 +80,13 @@ int main(int argc, char *argv[])
   program.add_argument("--checkpoints-duration")
       .help("for recording")
       .default_value(std::string("5"));
+
+  // asp parameters
   program.add_argument("--asp")
       .help("set the asp encoding to use instead of PIBT")
+      .default_value(std::string(""));
+  program.add_argument("--heuristic")
+      .help("with --asp sets --heuristic for clingo")
       .default_value(std::string(""));
   program.add_argument("--oneshot")
       .help("with --asp runs one instance and returns stats (for debugging)")
@@ -140,6 +145,7 @@ int main(int argc, char *argv[])
       std::stof(program.get<std::string>("checkpoints-duration")) * 1000;
   Planner::ASP_ENCODING = program.get<std::string>("asp");
   ASP::ONESHOT = program.get<bool>("oneshot") && !Planner::ASP_ENCODING.empty();
+  ASP::HEURISTIC = program.get<std::string>("heuristic");
   DistTable::FLG_MULTI_THREAD = Planner::FLG_MULTI_THREAD;
 
   // solve
