@@ -50,8 +50,21 @@ bool ASP::set_new_config(const Config &Q_from, Config &Q_to,
   rank.assign(N, 0);
   for (int r = 0; r < N; ++r) rank[order[r]] = r;
 
+  // check for heuristic
+  const std::string heuristic_arg = "--heuristic=" + HEURISTIC;
+  std::vector<char const *> args = {"--models=0", "--opt-mode=optN"};
+  if (!HEURISTIC.empty()) args.push_back(heuristic_arg.c_str());
+  if (ONESHOT) args.push_back("--stats=2");
+
   // setup control
-  Clingo::Control ctl{{"--models=0", "--opt-mode=optN", "--stats=2"}};
+  Clingo::Control ctl{args};
+  // // check for heuristic
+  // std::vector<std::string> args = {"--models=0", "--opt-mode=optN"};
+  // if (!HEURISTIC.empty()) args.emplace_back("--heuristic=" + HEURISTIC);
+  // if (ONESHOT) args.emplace_back("--stats=2");
+  //
+  // // setup control
+  // Clingo::Control ctl{args};
 
   // load set facts
   std::ostringstream facts;
