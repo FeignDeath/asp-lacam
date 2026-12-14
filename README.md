@@ -4,10 +4,10 @@ Trying to get LACAM to work with ASP. Current goals:
 - [ ] integrate Clingo Info with -v
 - [ ] extend benchmark information
 - try different asp encodings
-  - [ ] simulate PIBT (priorities+distance)
+  - [x] simulate PIBT (priorities+distance)
     - [x] via minimize
     - [x] via heuristic
-  - [ ] sum of cost
+  - [x] sum of cost
   - [ ] reasoning about space around agent
   - [ ] reasoning about past states
 
