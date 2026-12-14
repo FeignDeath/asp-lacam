@@ -12,6 +12,5 @@ next(A,V) :- fixed(A,V).
 
 % greedy selection
 #minimize{D@-O: next(A,V), D = @dist(A,V), O = @order(A)}.
-% #minimize{@dist(A,V)@(-@order(A)),A,V:next(A,V)}.
 
 #show next/2.
