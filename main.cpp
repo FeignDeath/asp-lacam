@@ -1,6 +1,7 @@
 #include <argparse/argparse.hpp>
 #include <iostream>
 #include <lacam.hpp>
+#include "asp.hpp"
 
 int main(int argc, char *argv[])
 {
@@ -84,12 +85,19 @@ int main(int argc, char *argv[])
   // asp parameters
   program.add_argument("--asp")
       .help("set the asp encoding to use instead of PIBT")
+      .default_value(false)
+      .implicit_value(true);
+  program.add_argument("--opt")
+      .help("ASP optimization mode: pibt | sum")
       .default_value(std::string(""));
-  program.add_argument("--heuristic")
-      .help("with --asp sets --heuristic for clingo")
+  program.add_argument("--heu")
+      .help("ASP heuristic mode: pibt | sum")
+      .default_value(std::string(""));
+  program.add_argument("--swap")
+      .help("ASP swap mode: pibt | shortest")
       .default_value(std::string(""));
   program.add_argument("--oneshot")
-      .help("with --asp runs one instance and returns stats (for debugging)")
+      .help("ASP oneshot mode; runs one instance and returns stats (for debugging)")
       .default_value(false)
       .implicit_value(true);
   try {
@@ -143,10 +151,42 @@ int main(int argc, char *argv[])
           : std::stof(program.get<std::string>("recursive-time-limit")) * 1000;
   Planner::CHECKPOINTS_DURATION =
       std::stof(program.get<std::string>("checkpoints-duration")) * 1000;
-  Planner::ASP_ENCODING = program.get<std::string>("asp");
-  ASP::ONESHOT = program.get<bool>("oneshot") && !Planner::ASP_ENCODING.empty();
-  ASP::HEURISTIC = program.get<std::string>("heuristic");
   DistTable::FLG_MULTI_THREAD = Planner::FLG_MULTI_THREAD;
+
+  // asp parameters
+  Planner::ASP_ENCODING = program.get<bool>("asp") ? std::string("encoding.lp") : std::string("");
+  ASP::ONESHOT = program.get<bool>("oneshot") && !Planner::ASP_ENCODING.empty();
+  ASP::MODES = {};
+  const auto opt = program.get<std::string>("opt");
+  const auto heu = program.get<std::string>("heu");
+  const auto swp = program.get<std::string>("swap");
+  if (!opt.empty() && !heu.empty()) {
+    std::cerr << "--opt and --heu are mutually exclusive" << std::endl;
+    std::exit(1);
+  }
+  if (heu == "pibt") {
+    ASP::MODES = {"pibt", "heu"};
+    ASP::HEURISTIC = "Domain";
+  } else if (heu == "sum") {
+    ASP::MODES = {"sum", "heu"};
+    ASP::HEURISTIC = "Domain";
+  }else if (opt == "pibt") {
+    ASP::MODES = {"pibt", "min"};
+  } else if (opt == "sum") {
+    ASP::MODES = {"sum", "min"};
+  } else if (!opt.empty() || !heu.empty()) {
+    std::cerr << "unknown value for --opt/--heu" << std::endl;
+    std::exit(1);
+  }
+
+  if (swp == "pibt") {
+    ASP::MODES.push_back("pibt_swap");
+  } else if (swp == "shortest") {
+    ASP::MODES.push_back("shortest");
+  } else if (!swp.empty()) {
+    std::cerr << "unknown value for --swap" << std::endl;
+    std::exit(1);
+  }
 
   // solve
   const auto deadline = Deadline(time_limit_sec * 1000);
