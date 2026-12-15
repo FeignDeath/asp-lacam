@@ -15,27 +15,33 @@ next(A,V) :- fixed(A,V).
 
 
 % --- Imitate PIBT with minimization ---
+% greedy selection
 #defined pibt/0.
 #defined min/0.
-% greedy selection
 #minimize{D@-O: next(A,V), D = @dist(A,V), O = @order(A), not swap_order(A,_), pibt, min}.
 #minimize{D@-O: next(A,V), D = @dist(A,V), O = @order(B), swap_order(A,B), pibt, min}.
 
 
 % --- Imitate PIBT with heuristic ---
-#defined heu/0.
 % greedy selection
+#defined heu/0.
 number_agents(N) :- N = {agent(A)}, pibt, heu.
-max_dist(D) :- D = #max{D': cand(A,V), D'=@dist(A,V)}, pibt, heu.
-#heuristic next(A,V) : cand(A,V), D=@dist(A,V), O=@order(A), number_agents(N), max_dist(D'-1), not swap_order(A,_), pibt, heu. [(N-O)*D' - D, true]
-#heuristic next(A,V) : cand(A,V), D=@dist(A,V), O=@order(B), number_agents(N), max_dist(D'-1), swap_order(A,B), pibt, heu. [(N-O)*D' - D, true]
+max_dist(D+1) :- D = #max{D': cand(A,V), D'=@dist(A,V)}, heu. % also used for sum with heuristic
+#heuristic next(A,V) : cand(A,V), D=@dist(A,V), O=@order(A), number_agents(N), max_dist(D'), not swap_order(A,_), pibt, heu. [(N-O)*D' - D, true]
+#heuristic next(A,V) : cand(A,V), D=@dist(A,V), O=@order(B), number_agents(N), max_dist(D'), swap_order(A,B), pibt, heu. [(N-O)*D' - D, true]
 
 
 % --- Optimize the sum of costs ---
+% greedy selection
 #defined sum/0.
 #defined min/0.
-% greedy selection
 #minimize{D: next(A,V), D = @dist(A,V), sum, min}.
+
+
+% --- Use sum of costs as a heuristic ---
+% greedy selection
+#defined heu/0.
+#heuristic next(A,V) : cand(A,V), D=@dist(A,V), max_dist(D'), sum, heu. [D'-D, true]
 
 
 % --- Imitate PIBTs swap handling ---
