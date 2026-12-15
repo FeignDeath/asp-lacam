@@ -15,7 +15,7 @@ Trying to get LACAM to work with ASP. Current goals:
     - [x] via heuristic
   - [x] sum of cost
     - [x] via minimize
-    - [ ] via heuristic
+    - [x] via heuristic
   - [ ] reasoning about space around agent
     - [x] copy PIBT swap handling
     - [ ] orderless swap handling
