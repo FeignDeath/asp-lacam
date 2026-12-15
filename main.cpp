@@ -83,6 +83,9 @@ int main(int argc, char *argv[])
   program.add_argument("--checkpoints-duration")
       .help("for recording")
       .default_value(std::string("5"));
+  program.add_argument("--priorities")
+      .help("random | static | dynamic priorities")
+      .default_value(std::string("dynamic"));
 
   // asp parameters
   program.add_argument("--asp")
@@ -166,7 +169,8 @@ int main(int argc, char *argv[])
     std::cerr << "--opt and --heu are mutually exclusive" << std::endl;
     std::exit(1);
   }
-  HNode::FLG_SKIP_ORDER = !Planner::ASP_ENCODING.empty();
+  HNode::FLG_SKIP_ORDER = false;
+  // HNode::FLG_SKIP_ORDER = !Planner::ASP_ENCODING.empty();
   if (heu == "pibt") {
     ASP::MODES = {"pibt", "heu"};
     ASP::HEURISTIC = "Domain";

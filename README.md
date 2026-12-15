@@ -104,6 +104,7 @@ All cells are passed as unique cell ids.
 - Priorities, yes or no?
   - priorities are not only used for the encoding but also for high level nodes
   - maybe an ablation study to justify ignoring the order in a pure PIBT setting
+  - priorities seem to be very important for a pure cost based heuristic, as the adding of constraints seems to be more useful there for fast finding of solutions
 - Heuristic vs minimize
 - refiner vs no-refiner
   - earlier solution allows for more refining
