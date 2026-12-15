@@ -58,17 +58,11 @@ bool ASP::set_new_config(const Config &Q_from, Config &Q_to,
 
   // setup control
   Clingo::Control ctl{args};
-  // // check for heuristic
-  // std::vector<std::string> args = {"--models=0", "--opt-mode=optN"};
-  // if (!HEURISTIC.empty()) args.emplace_back("--heuristic=" + HEURISTIC);
-  // if (ONESHOT) args.emplace_back("--stats=2");
-  //
-  // // setup control
-  // Clingo::Control ctl{args};
 
   // load set facts
   std::ostringstream facts;
   facts << "#defined fixed/2.\n";
+  for (auto const &m : MODES) facts << m << ".\n";
   for (int i = 0; i < N; ++i) {
     facts << "agent(" << i << ").";
     facts << "position(" << i << "," << Q_from[i]->id << ").";

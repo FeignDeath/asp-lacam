@@ -5,7 +5,6 @@
 #include "graph.hpp"
 #include "instance.hpp"
 #include "scatter.hpp"
-#include "utils.hpp"
 
 struct ASP {
   const Instance *ins;
@@ -13,6 +12,7 @@ struct ASP {
   // flags
   inline static bool ONESHOT = false;
   inline static std::string HEURISTIC = "";
+  inline static std::vector<std::string> MODES = {};
 
   // solver utils
   const int N;  // number of agents
