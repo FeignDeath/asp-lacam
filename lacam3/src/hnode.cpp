@@ -27,6 +27,11 @@ HNode::HNode(Config _C, DistTable *D, HNode *_parent, int _g, int _h)
   }
 
   // set priorities
+  // skip if we dont need the order
+  if (FLG_SKIP_ORDER) {
+    std::iota(order.begin(), order.end(), 0);
+    return;
+  }
   if (parent == nullptr) {
     // initialize
     for (auto i = 0; i < N; ++i) priorities[i] = (float)D->get(i, C[i]) / 10000;
