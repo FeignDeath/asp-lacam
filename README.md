@@ -1,7 +1,7 @@
 # Goals
 Trying to get LACAM to work with ASP. Current goals:
 - [x] oneshot debugging
-- [ ] reformat to one encoding with setting flags
+- [x] reformat to one encoding with setting flags
 - [ ] dont compute order if it is not needed
 - [ ] integrate Clingo Info with -v
 - [ ] extend benchmark information
