@@ -2,7 +2,11 @@
 Trying to get LACAM to work with ASP. Current goals:
 - [x] oneshot debugging
 - [x] reformat to one encoding with setting flags
-- [ ] dont compute order if it is not needed
+- [x] dont compute order/priorities if it is not needed
+  - order/priorities are also used for adding low level constraints
+  - [ ] make this a flag to try different things
+    - [ ] static order
+    - [ ] random order
 - [ ] integrate Clingo Info with -v
 - [ ] extend benchmark information
 - try different asp encodings
@@ -10,6 +14,8 @@ Trying to get LACAM to work with ASP. Current goals:
     - [x] via minimize
     - [x] via heuristic
   - [x] sum of cost
+    - [x] via minimize
+    - [ ] via heuristic
   - [ ] reasoning about space around agent
     - [x] copy PIBT swap handling
     - [ ] orderless swap handling
@@ -93,3 +99,12 @@ In addition some functions are provided to extend the functionality.
   - priority N (in ascending order from 0)
 
 All cells are passed as unique cell ids.
+
+# Things to discuss in thesis
+- Priorities, yes or no?
+  - priorities are not only used for the encoding but also for high level nodes
+  - maybe an ablation study to justify ignoring the order in a pure PIBT setting
+- Heuristic vs minimize
+- refiner vs no-refiner
+  - earlier solution allows for more refining
+  - ablation study to showcase differences in that case

@@ -2,6 +2,8 @@
 #include <iostream>
 #include <lacam.hpp>
 #include "asp.hpp"
+#include "hnode.hpp"
+#include "planner.hpp"
 
 int main(int argc, char *argv[])
 {
@@ -164,14 +166,17 @@ int main(int argc, char *argv[])
     std::cerr << "--opt and --heu are mutually exclusive" << std::endl;
     std::exit(1);
   }
+  HNode::FLG_SKIP_ORDER = !Planner::ASP_ENCODING.empty();
   if (heu == "pibt") {
     ASP::MODES = {"pibt", "heu"};
     ASP::HEURISTIC = "Domain";
+    HNode::FLG_SKIP_ORDER = false;
   } else if (heu == "sum") {
     ASP::MODES = {"sum", "heu"};
     ASP::HEURISTIC = "Domain";
   }else if (opt == "pibt") {
     ASP::MODES = {"pibt", "min"};
+    HNode::FLG_SKIP_ORDER = false;
   } else if (opt == "sum") {
     ASP::MODES = {"sum", "min"};
   } else if (!opt.empty() || !heu.empty()) {
@@ -181,6 +186,7 @@ int main(int argc, char *argv[])
 
   if (swp == "pibt") {
     ASP::MODES.push_back("pibt_swap");
+    HNode::FLG_SKIP_ORDER = false;
   } else if (swp == "shortest") {
     ASP::MODES.push_back("shortest");
   } else if (!swp.empty()) {
