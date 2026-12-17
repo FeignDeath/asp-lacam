@@ -1,0 +1,7 @@
+solver_name: "asp-heu-sum-swap-pibt"
+solver_options:
+  - "--asp"
+  - "--heu"
+  - "sum"
+  - "--swap"
+  - "pibt"

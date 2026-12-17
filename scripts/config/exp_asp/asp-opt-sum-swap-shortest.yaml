@@ -1,0 +1,7 @@
+solver_name: "asp-opt-sum-swap-shortest"
+solver_options:
+  - "--asp"
+  - "--opt"
+  - "sum"
+  - "--swap"
+  - "shortest"
