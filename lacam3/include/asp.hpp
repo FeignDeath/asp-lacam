@@ -9,6 +9,14 @@
 struct ASP {
   const Instance *ins;
 
+  // statistics
+  double total_time = 0;
+  double solving_time = 0;
+  long variables = 0;
+  long constraints = 0;
+  int enumerated_models = 0;
+  int calls = 0;
+
   // flags
   inline static bool ONESHOT = false;
   inline static std::string HEURISTIC = "";
