@@ -133,6 +133,12 @@ function main(config_files...)
             :search_iteration => 0,
             :num_high_level_node => 0,
             :num_low_level_node => 0,
+            :asp_calls => 0,
+            :asp_enumerated_models => 0,
+            :asp_variables => 0,
+            :asp_constraints => 0,
+            :asp_total_time => 0.0,
+            :asp_solving_time => 0.0,
         )
         if isfile(output_file)
             for line in readlines(output_file)
@@ -167,6 +173,18 @@ function main(config_files...)
                 !isnothing(m) && (row[:num_high_level_node] = parse(Int, m[1]))
                 m = match(r"num_low_level_node=(\d+)", line)
                 !isnothing(m) && (row[:num_low_level_node] = parse(Int, m[1]))
+                m = match(r"asp_calls=(\d+)", line)
+                !isnothing(m) && (row[:asp_calls] = parse(Int, m[1]))
+                m = match(r"asp_enumerated_models=(\d+)", line)
+                !isnothing(m) && (row[:asp_enumerated_models] = parse(Int, m[1]))
+                m = match(r"asp_variables=(\d+)", line)
+                !isnothing(m) && (row[:asp_variables] = parse(Int, m[1]))
+                m = match(r"asp_constraints=(\d+)", line)
+                !isnothing(m) && (row[:asp_constraints] = parse(Int, m[1]))
+                m = match(r"asp_total_time=([\d.]+)", line)
+                !isnothing(m) && (row[:asp_total_time] = parse(Float64, m[1]))
+                m = match(r"asp_solving_time=([\d.]+)", line)
+                !isnothing(m) && (row[:asp_solving_time] = parse(Float64, m[1]))
             end
             rm(output_file)
         end
