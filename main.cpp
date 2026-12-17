@@ -192,7 +192,7 @@ int main(int argc, char *argv[])
     ASP::MODES.push_back("pibt_swap");
     HNode::FLG_SKIP_ORDER = false;
   } else if (swp == "shortest") {
-    ASP::MODES.push_back("shortest");
+    ASP::MODES.push_back("shortest_swap");
   } else if (!swp.empty()) {
     std::cerr << "unknown value for --swap" << std::endl;
     std::exit(1);
