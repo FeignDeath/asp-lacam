@@ -75,3 +75,28 @@ pushable(A) :- push(A,V,U),
 % if it is required and possible it is done by switching order of these two
 swap_order(A,B) :- swap_wanted(A,B), not pushable(A), pushable(B).
 swap_order(A,B) :- swap_order(B,A).
+
+
+% --- swap handling searching for shortest resolution ---
+#defined shortest_swap/0.
+% swap is necessary if two agents want to swap according to their best choices
+pull(A,B,(W,V),(V,W)) :- cand(A,V), position(B,V), cand(B,W), position(A,W),
+  A<B, not fixed(A,_), not fixed(B,_), shortest_swap,
+  not D'<=D: cand(A,V'), D'=@dist(A,V'), D=@dist(A,V), V'!=V; % only best V
+  not D'<=D: cand(B,W'), D'=@dist(B,W'), D=@dist(B,W), W'!=W. % only best W
+
+% auxillary predicate if an agent is finished and has only one edge out there
+finished(V) :- position(A,V), @dist(A,V) = 0, 1 = #count{@neigh(V)}, shortest_swap.
+
+% simulate push and pull (from the perspective of a) recursivly
+push(A,B,(U,V),(W',W)) :- pull(A,B,(U,V),(W,X)),
+  1 = #count{T: T=@neigh(W), T!=X, not finished(T), not position(B,T)},
+  W'=@neigh(W), W'!=X, not finished(W'), not position(B,W').
+pull(A,B,(U',U),(W,X)) :- push(A,B,(U,V),(W,X)),
+  1 = #count{T: T=@neigh(U), T!=V, not finished(T), not position(A,T)},
+  U'=@neigh(U), U'!=V, not finished(U'), not position(A,U').
+% if in one direction more choices are found, terminate the search
+next(A,V2) :- pull(A,B,(U,V),(W,X)), pull(A,B,(V1,V2),(V2,V1)),
+  2 <= #count{T: T=@neigh(W), T!=X, not finished(T), not position(B,T)}.
+next(B,V1) :- push(A,B,(U,V),(W,X)), pull(A,B,(V1,V2),(V2,V1)),
+  2 <= #count{T: T=@neigh(U), T!=V, not finished(T), not position(A,T)}.
