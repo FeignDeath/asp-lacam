@@ -1,0 +1,7 @@
+solver_name: "asp-heu-pibt-swap-pibt"
+solver_options:
+  - "--asp"
+  - "--heu"
+  - "pibt"
+  - "--swap"
+  - "pibt"

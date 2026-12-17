@@ -1,0 +1,7 @@
+solver_name: "asp-heu-pibt-swap-shortest"
+solver_options:
+  - "--asp"
+  - "--heu"
+  - "pibt"
+  - "--swap"
+  - "shortest"

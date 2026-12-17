@@ -1,0 +1,7 @@
+solver_name: "asp-opt-pibt-swap-pibt"
+solver_options:
+  - "--asp"
+  - "--opt"
+  - "pibt"
+  - "--swap"
+  - "pibt"

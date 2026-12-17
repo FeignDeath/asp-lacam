@@ -1,0 +1,7 @@
+solver_name: "asp-heu-sum-swap-shortest"
+solver_options:
+  - "--asp"
+  - "--heu"
+  - "sum"
+  - "--swap"
+  - "shortest"
