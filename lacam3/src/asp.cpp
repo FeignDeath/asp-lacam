@@ -127,6 +127,8 @@ bool ASP::set_new_config(const Config &Q_from, Config &Q_to,
   }
 
   // get stats
+  handle.cancel();  // stop search (we broke out early)
+  handle.get();     // wait until solving is fully finished
   auto stats = ctl.statistics();
   total_time += stats["summary"]["times"]["total"];
   solving_time += stats["summary"]["times"]["solve"];
