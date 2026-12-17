@@ -1,6 +1,7 @@
 #include "../include/planner.hpp"
 
 #include <algorithm>
+#include <cstddef>
 #include <iostream>
 #include <string>
 
@@ -382,6 +383,14 @@ void Planner::logging()
   MSG += "\nsearch_iteration=" + std::to_string(search_iter);
   MSG += "\nnum_high_level_node=" + std::to_string(HNode::COUNT);
   MSG += "\nnum_low_level_node=" + std::to_string(LNode::COUNT);
+  if (asp != nullptr) {
+    MSG += "\nasp_calls=" + std::to_string(asp->calls);
+    MSG += "\nasp_enumerated_models=" + std::to_string(asp->enumerated_models);
+    MSG += "\nasp_variables=" + std::to_string(asp->variables);
+    MSG += "\nasp_constraints=" + std::to_string(asp->constraints);
+    MSG += "\nasp_total_time=" + std::to_string(asp->total_time);
+    MSG += "\nasp_solving_time=" + std::to_string(asp->solving_time);
+  }
 
   if (H_goal != nullptr && OPEN.empty()) {
     info(1, verbose, deadline, "solved optimally, cost:", H_goal->g);

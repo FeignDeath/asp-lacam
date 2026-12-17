@@ -52,9 +52,8 @@ bool ASP::set_new_config(const Config &Q_from, Config &Q_to,
 
   // check for heuristic
   const std::string heuristic_arg = "--heuristic=" + HEURISTIC;
-  std::vector<char const *> args = {"--models=0", "--opt-mode=optN"};
+  std::vector<char const *> args = {"--models=0", "--opt-mode=optN", "--stats=2"};
   if (!HEURISTIC.empty()) args.push_back(heuristic_arg.c_str());
-  if (ONESHOT) args.push_back("--stats=2");
 
   // setup control
   Clingo::Control ctl{args};
@@ -126,6 +125,15 @@ bool ASP::set_new_config(const Config &Q_from, Config &Q_to,
 
     std::exit(0);
   }
+
+  // get stats
+  auto stats = ctl.statistics();
+  total_time += stats["summary"]["times"]["total"];
+  solving_time += stats["summary"]["times"]["solve"];
+  variables += stats["problem"]["generator"]["vars"];
+  constraints += stats["problem"]["generator"]["constraints"];
+  enumerated_models += stats["summary"]["models"]["enumerated"];
+  calls += 1;
 
   if (!found) {
     return false;  // UNSAT
