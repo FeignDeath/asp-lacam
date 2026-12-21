@@ -1,10 +1,10 @@
 #!/bin/bash
-#SBATCH --job-name=exp_asp
-#SBATCH --partition=kr-ext
+#SBATCH --job-name=lacam_exp_asp
+#SBATCH --partition=kr-def
 #SBATCH --account=default
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=36
+#SBATCH --cpus-per-task=4
 #SBATCH --exclusive
 #SBATCH --time=02:00:00
 #SBATCH --array=0-12
