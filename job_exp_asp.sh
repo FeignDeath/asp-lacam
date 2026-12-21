@@ -1,9 +1,10 @@
 #!/bin/bash
 #SBATCH --job-name=exp_asp
-#SBATCH --partition=kr-slv
+#SBATCH --partition=kr-ext
+#SBATCH --account=default
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=32
+#SBATCH --cpus-per-task=36
 #SBATCH --exclusive
 #SBATCH --time=02:00:00
 #SBATCH --array=0-12
