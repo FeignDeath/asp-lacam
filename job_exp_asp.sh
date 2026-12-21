@@ -8,11 +8,14 @@
 #SBATCH --exclusive
 #SBATCH --time=02:00:00
 #SBATCH --array=0-12
-#SBATCH --output=%x-%a-%j.out
-#SBATCH --error=%x-%a-%j.err
+#SBATCH --output=~/slurm/%x-%a-%j.out
+#SBATCH --error=~/slurm/%x-%a-%j.err
 
 # Make julia available (juliaup / manual PATH set in .bashrc)
 source ~/.bashrc
+
+# Ensure the slurm log directory exists (must exist before sbatch submission)
+mkdir -p ~/slurm
 
 # Clingo runtime library via conda
 source ~/miniconda3/bin/activate

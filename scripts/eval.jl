@@ -26,7 +26,7 @@ function main(config_files...)
     num_max_agents = get(config, "num_max_agents", 1000)
     num_interval_agents = get(config, "num_interval_agents", 10)
     solver_name = get(config, "solver_name", "unnamed")
-    solver_options = get(config, "solver_options", [])
+    solver_options = something(get(config, "solver_options", []), [])
     maps = get(config, "maps", Vector{String}())
     date_str = replace(string(Dates.now()), ":" => "-")
     root_dir = joinpath(get(config, "root", joinpath(pwd(), "..", "data", "exp")), date_str)
@@ -75,9 +75,9 @@ function main(config_files...)
         collect |>
         x -> vcat(x...) |> x -> enumerate(x) |> collect
 
-    # prepare tmp directory
-    tmp_dir = joinpath(@__DIR__, "tmp")
-    !isdir(tmp_dir) && mkpath(tmp_dir)
+    # prepare tmp directory (unique per run: concurrent array jobs must not share it)
+    tmp_dir = joinpath(@__DIR__, "tmp-$(solver_name)-$(date_str)-$(getpid())")
+    mkpath(tmp_dir)
 
     # main loop
     num_total_tasks = length(loops)
@@ -187,7 +187,7 @@ function main(config_files...)
                 m = match(r"asp_solving_time=([\d.]+)", line)
                 !isnothing(m) && (row[:asp_solving_time] = parse(Float64, m[1]))
             end
-            rm(output_file)
+            rm(output_file; force = true)
         end
         result[k] = NamedTuple{Tuple(keys(row))}(values(row))
         Threads.atomic_add!(cnt_fin, 1)
@@ -205,5 +205,5 @@ function main(config_files...)
     result_file = joinpath(root_dir, "result.csv")
     CSV.write(result_file, result)
     println()
-    rm(tmp_dir; recursive = true)
+    rm(tmp_dir; recursive = true, force = true)
 end
