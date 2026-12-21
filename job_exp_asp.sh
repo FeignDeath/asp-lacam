@@ -1,0 +1,46 @@
+#!/bin/bash
+#SBATCH --job-name=exp_asp
+#SBATCH --partition=kr-slv
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=32
+#SBATCH --exclusive
+#SBATCH --time=02:00:00
+#SBATCH --array=0-12
+#SBATCH --output=%x-%a-%j.out
+#SBATCH --error=%x-%a-%j.err
+
+# Make julia available (juliaup / manual PATH set in .bashrc)
+source ~/.bashrc
+
+# Clingo runtime library via conda
+conda activate clingo
+
+cd ~/asp-lacam
+
+CONFIG_DIR=scripts/config/exp_asp
+COMMON=$CONFIG_DIR/common.yaml
+
+VARIANTS=(
+  pibt
+  asp-heu-pibt
+  asp-heu-pibt-swap-pibt
+  asp-heu-pibt-swap-shortest
+  asp-heu-sum
+  asp-heu-sum-swap-pibt
+  asp-heu-sum-swap-shortest
+  asp-opt-pibt
+  asp-opt-pibt-swap-pibt
+  asp-opt-pibt-swap-shortest
+  asp-opt-sum
+  asp-opt-sum-swap-pibt
+  asp-opt-sum-swap-shortest
+)
+
+VARIANT=${VARIANTS[$SLURM_ARRAY_TASK_ID]}
+echo "=== Running variant: $VARIANT ==="
+
+srun julia --project=scripts --threads="$SLURM_CPUS_PER_TASK" -e "
+  include(\"scripts/eval.jl\")
+  main(\"$COMMON\", \"$CONFIG_DIR/$VARIANT.yaml\")
+"
