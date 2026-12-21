@@ -15,6 +15,7 @@
 source ~/.bashrc
 
 # Clingo runtime library via conda
+source ~/miniconda3/bin/activate
 conda activate clingo
 
 cd ~/asp-lacam
