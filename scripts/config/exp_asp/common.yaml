@@ -5,6 +5,8 @@ num_interval_agents: 30
 time_limit_sec: 60
 seed_start: 1
 seed_end: 1
+solver_options:
+  - "--no-refiner"
 scen: scen-random
 maps:
   - ost003d
