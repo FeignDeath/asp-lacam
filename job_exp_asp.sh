@@ -15,7 +15,7 @@
 source ~/.bashrc
 
 # Ensure the slurm log directory exists (must exist before sbatch submission)
-mkdir -p ~/slurm
+mkdir -p /home/$USER/slurm
 
 # Clingo runtime library via conda
 source ~/miniconda3/bin/activate
