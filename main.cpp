@@ -169,8 +169,7 @@ int main(int argc, char *argv[])
     std::cerr << "--opt and --heu are mutually exclusive" << std::endl;
     std::exit(1);
   }
-  HNode::FLG_SKIP_ORDER = false;
-  // HNode::FLG_SKIP_ORDER = !Planner::ASP_ENCODING.empty();
+  HNode::FLG_SKIP_ORDER = program.get<std::string>("priorities")=="static";
   if (heu == "pibt") {
     ASP::MODES = {"pibt", "heu"};
     ASP::HEURISTIC = "Domain";
