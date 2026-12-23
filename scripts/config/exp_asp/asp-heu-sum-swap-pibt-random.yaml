@@ -1,0 +1,9 @@
+solver_name: "asp-heu-sum-swap-pibt-random"
+solver_options:
+  - "--asp"
+  - "--heu"
+  - "sum"
+  - "--swap"
+  - "pibt"
+  - "--priorities"
+  - "random"

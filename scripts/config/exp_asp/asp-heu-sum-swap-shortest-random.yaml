@@ -1,0 +1,9 @@
+solver_name: "asp-heu-sum-swap-shortest-random"
+solver_options:
+  - "--asp"
+  - "--heu"
+  - "sum"
+  - "--swap"
+  - "shortest"
+  - "--priorities"
+  - "random"

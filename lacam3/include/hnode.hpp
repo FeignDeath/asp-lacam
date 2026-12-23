@@ -15,7 +15,8 @@ struct CompareHNodePointers {  // for determinism
 
 struct HNode {
   static int COUNT;
-  inline static bool FLG_SKIP_ORDER = false;
+  inline static bool FLG_STATIC_ORDER = false;
+  inline static bool FLG_RANDOM_ORDER = false;
 
   const Config C;
   HNode *parent;

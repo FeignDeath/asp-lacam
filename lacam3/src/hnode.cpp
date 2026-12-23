@@ -1,5 +1,6 @@
 #include "../include/hnode.hpp"
 
+#include <algorithm>
 #include <random>
 
 int HNode::COUNT = 0;
@@ -28,8 +29,14 @@ HNode::HNode(Config _C, DistTable *D, HNode *_parent, int _g, int _h)
 
   // set priorities
   // skip if we dont need the order
-  if (FLG_SKIP_ORDER) {
+  if (FLG_STATIC_ORDER) {
     std::iota(order.begin(), order.end(), 0);
+    return;
+  }
+  if (FLG_RANDOM_ORDER) {
+    std::iota(order.begin(), order.end(), 0);
+    static thread_local std::mt19937 rng(std::random_device{}());
+    std::shuffle(order.begin(), order.end(), rng);
     return;
   }
   if (parent == nullptr) {
