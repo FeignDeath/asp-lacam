@@ -1,0 +1,54 @@
+seed_end: 1
+maps:
+  - "ost003d"
+  - "random-32-32-20"
+seed_start: 1
+solver_options:
+  - "--asp"
+  - "--heu"
+  - "sum"
+  - "--priorities"
+  - "random"
+nthreads: 4
+git_hash: "48c55bbb602229d95e12f3a2b1986c1965427cd1"
+date: "2026-12-23T14-18-27.874"
+time_limit_sec: 60
+solver_name: "asp-heu-sum-random"
+scen: "scen-random"
+env: |
+  Julia Version 1.13.5
+  Commit f7631d18750 (2026-12-10 07:42 UTC)
+  Build Info:
+    Official https://julialang.org release
+  Platform Info:
+    OS: Linux (x86_64-linux-gnu)
+        Ubuntu 26.04.1 LTS
+    uname: Linux 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 x86_64 unknown
+    CPU: Intel(R) Xeon(R) CPU E3-1260L v5 @ 2.90GHz: 
+                speed         user         nice          sys         idle          irq
+         #1  3698 MHz      21247 s          3 s       3340 s     469223 s          0 s  
+         #2  3601 MHz      21228 s         12 s       3339 s     469237 s          0 s  
+         #3  3601 MHz      21405 s          3 s       3350 s     469052 s          0 s  
+         #4  3600 MHz      20974 s          3 s       3368 s     469436 s          0 s  
+    Memory: 30.67095947265625 GB (30289.30078125 MB free)
+    Uptime: 494145.88 sec
+    Load Avg:  0.15  0.03  0.01
+    WORD_SIZE: 64
+    LLVM: libLLVM-20.1.8 (ORCJIT, skylake)
+    GC: Built with stock GC
+  Threads: 4 default, 1 interactive, 4 GC (on 4 virtual cores)
+  Environment:
+    PKG_CONFIG_PATH = /hpc/spack/opt/spack/linux-x86_64_v3/ncurses-6.6-y2tkuqzxfjgtqoxv6rzqtuqw72iwneka/lib/pkgconfig:/hpc/spack/opt/spack/linux-x86_64_v3/curl-8.20.0-afwo7d5nz4cckorohcfnjgknfwdlumps/lib/pkgconfig:/hpc/spack/opt/spack/linux-x86_64_v3/openssl-3.6.1-erzy4zhr534mwr7owyf7enwnjxsz3f6j/lib64/pkgconfig:/hpc/spack/opt/spack/linux-x86_64_v3/zlib-ng-2.3.3-scu6npcdjpshpp4ihtrvq4wwhnna7jeu/lib/pkgconfig:/hpc/spack/opt/spack/linux-x86_64_v3/nghttp2-1.67.1-a4kze3awtcti7rnujhka2vmcbco6wp6s/lib/pkgconfig:/hpc/spack/opt/spack/linux-x86_64_v3/libidn2-2.3.8-y3a4gqz5yhro2wbcceuag3vrcal5f4ld/lib/pkgconfig:/usr/share/pkgconfig:/usr/lib/pkgconfig
+    MODULESHOME = /usr/share/modules
+    MANPATH = /hpc/spack/opt/spack/linux-x86_64_v3/zlib-ng-2.3.3-scu6npcdjpshpp4ihtrvq4wwhnna7jeu/share/man:/hpc/spack/opt/spack/linux-x86_64_v3/nghttp2-1.67.1-a4kze3awtcti7rnujhka2vmcbco6wp6s/share/man:/hpc/spack/opt/spack/linux-x86_64_v3/libidn2-2.3.8-y3a4gqz5yhro2wbcceuag3vrcal5f4ld/share/man:/hpc/spack/opt/spack/linux-x86_64_v3/libiconv-1.18-gy6nkkcihpldfcjto7mp4wcyttrujhom/share/man:/usr/share/man:
+    __MODULES_SHARE_MANPATH = :5
+    HOME = /home/fkratzsch
+    CMAKE_PREFIX_PATH = /hpc/spack/opt/spack/linux-x86_64_v3/cmake-4.5.0-acgskqiuh2nsfeqnvv4fog5whoepd2t3/.:/hpc/spack/opt/spack/linux-x86_64_v3/ncurses-6.6-y2tkuqzxfjgtqoxv6rzqtuqw72iwneka/.:/hpc/spack/opt/spack/linux-x86_64_v3/gmake-4.4.1-l3j5gqvei3gpxgb35jyemnmyfa7we4tp/.:/hpc/spack/opt/spack/linux-x86_64_v3/curl-8.20.0-afwo7d5nz4cckorohcfnjgknfwdlumps/.:/hpc/spack/opt/spack/linux-x86_64_v3/openssl-3.6.1-erzy4zhr534mwr7owyf7enwnjxsz3f6j/.:/hpc/spack/opt/spack/linux-x86_64_v3/zlib-ng-2.3.3-scu6npcdjpshpp4ihtrvq4wwhnna7jeu/.:/hpc/spack/opt/spack/linux-x86_64_v3/nghttp2-1.67.1-a4kze3awtcti7rnujhka2vmcbco6wp6s/.:/hpc/spack/opt/spack/linux-x86_64_v3/libidn2-2.3.8-y3a4gqz5yhro2wbcceuag3vrcal5f4ld/.:/hpc/spack/opt/spack/linux-x86_64_v3/libunistring-1.4.2-cgaq6me3y3uggdrafm2lztj4mniac63t/.:/hpc/spack/opt/spack/linux-x86_64_v3/libiconv-1.18-gy6nkkcihpldfcjto7mp4wcyttrujhom/.:/hpc/spack/opt/spack/linux-x86_64_v3/gcc-runtime-14.3.0-j4kuhxbqbcgjehqcdhhc37f6lg6atgsj/.
+    TERM = xterm-kitty
+    ACLOCAL_PATH = /hpc/spack/opt/spack/linux-x86_64_v3/cmake-4.5.0-acgskqiuh2nsfeqnvv4fog5whoepd2t3/share/aclocal:/hpc/spack/opt/spack/linux-x86_64_v3/curl-8.20.0-afwo7d5nz4cckorohcfnjgknfwdlumps/share/aclocal:/usr/share/aclocal
+    PATH = /hpc/spack/opt/spack/linux-x86_64_v3/cmake-4.5.0-acgskqiuh2nsfeqnvv4fog5whoepd2t3/bin:/hpc/spack/opt/spack/linux-x86_64_v3/ncurses-6.6-y2tkuqzxfjgtqoxv6rzqtuqw72iwneka/bin:/hpc/spack/opt/spack/linux-x86_64_v3/gmake-4.4.1-l3j5gqvei3gpxgb35jyemnmyfa7we4tp/bin:/hpc/spack/opt/spack/linux-x86_64_v3/curl-8.20.0-afwo7d5nz4cckorohcfnjgknfwdlumps/bin:/hpc/spack/opt/spack/linux-x86_64_v3/openssl-3.6.1-erzy4zhr534mwr7owyf7enwnjxsz3f6j/bin:/hpc/spack/opt/spack/linux-x86_64_v3/nghttp2-1.67.1-a4kze3awtcti7rnujhka2vmcbco6wp6s/bin:/hpc/spack/opt/spack/linux-x86_64_v3/libidn2-2.3.8-y3a4gqz5yhro2wbcceuag3vrcal5f4ld/bin:/hpc/spack/opt/spack/linux-x86_64_v3/libiconv-1.18-gy6nkkcihpldfcjto7mp4wcyttrujhom/bin:/home/fkratzsch/.juliaup/bin:/home/fkratzsch/miniconda3/envs/clingo/bin:/home/fkratzsch/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+    MODULEPATH = /hpc/spack/share/site-modules:/usr/share/modules/modulefiles
+  
+num_min_agents: 30
+num_max_agents: 360
+num_interval_agents: 30
