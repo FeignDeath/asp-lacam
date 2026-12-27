@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include "asp.hpp"
 #include "dist_table.hpp"
 #include "lnode.hpp"
 
@@ -17,6 +18,8 @@ struct HNode {
   static int COUNT;
   inline static bool FLG_STATIC_ORDER = false;
   inline static bool FLG_RANDOM_ORDER = false;
+  ASPHandle *asp_handle = nullptr;
+  bool asp_exhausted = false;
 
   const Config C;
   HNode *parent;

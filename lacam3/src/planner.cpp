@@ -117,18 +117,32 @@ Solution Planner::solve()
       continue;
     }
 
-    // low level search
-    auto L = H->get_next_lowlevel_node(MT);
-    if (L == nullptr) {
-      OPEN.pop_front();
-      continue;
-    }
-
     // create successors at the high-level search
     auto Q_to = Config(N, nullptr);
-    auto res = set_new_config(H, L, Q_to);
-    delete L;
-    if (!res) continue;
+
+    // new asp reuse handling
+    if (asp != nullptr && ASP::REUSE){
+      if (H->asp_exhausted ||
+          !asp->set_new_config_reuse(H->C, Q_to, H->order, H->asp_handle)) {
+        H->asp_exhausted = true;
+        OPEN.pop_front();
+        continue;
+      }
+
+    // old handling
+    } else {
+      // low level search
+      auto L = H->get_next_lowlevel_node(MT);
+      if (L == nullptr) {
+        OPEN.pop_front();
+        continue;
+      }
+
+      auto res = set_new_config(H, L, Q_to);
+      delete L;
+      if (!res) continue;
+    }
+
 
     // check explored list
     auto iter = EXPLORED.find(Q_to);

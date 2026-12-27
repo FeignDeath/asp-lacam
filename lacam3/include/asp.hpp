@@ -1,10 +1,23 @@
 #pragma once
 #include <clingo.hh>
 #include <string>
+#include <vector>
 #include "dist_table.hpp"
 #include "graph.hpp"
 #include "instance.hpp"
 #include "scatter.hpp"
+
+struct ASP;
+
+struct ASPHandle {
+  ASP *owner;
+  Clingo::Control ctl;
+  Clingo::SolveHandle handle;
+  bool solving = false;
+
+  ASPHandle(ASP *_owner, std::vector<char const *> const &args);
+  ~ASPHandle();
+};
 
 struct ASP {
   const Instance *ins;
@@ -21,6 +34,7 @@ struct ASP {
   inline static bool ONESHOT = false;
   inline static std::string HEURISTIC = "";
   inline static std::vector<std::string> MODES = {};
+  inline static bool REUSE = false;
 
   // solver utils
   const int N;  // number of agents
@@ -41,6 +55,8 @@ struct ASP {
 
   bool set_new_config(const Config &Q_from, Config &Q_to,
                       const std::vector<int> &order);
+  bool set_new_config_reuse(const Config &Q_from, Config &Q_to,
+                      const std::vector<int> &order, ASPHandle *&slot);
   private:
     void ground_function(Clingo::Location const &loc, char const *name,
                           Clingo::SymbolSpan args,

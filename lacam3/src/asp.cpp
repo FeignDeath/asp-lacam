@@ -1,5 +1,6 @@
 #include "../include/asp.hpp"
 #include <clingo.hh>
+#include <vector>
 
 ASP::ASP(const Instance *_ins, const std::string & encoding, DistTable *_D, Scatter *_scatter)
     : ins(_ins),
@@ -41,6 +42,60 @@ void ASP::ground_function(Clingo::Location const &, char const *name, Clingo::Sy
       neigh.emplace_back(Clingo::Number(v->id));
     report(neigh);
   }
+}
+
+bool ASP::set_new_config_reuse(const Config &Q_from, Config &Q_to,
+                          const std::vector<int> &order, ASPHandle *&slot)
+{
+  if (slot == nullptr){
+    // prepare order
+    rank.assign(N, 0);
+    for (int r = 0; r < N; ++r) rank[order[r]] = r;
+
+    // check for heuristic
+    const std::string heuristic_arg = "--heuristic=" + HEURISTIC;
+    std::vector<char const *> args = {"--models=0", "--opt-mode=optN", "--stats=2"};
+    if (!HEURISTIC.empty()) args.push_back(heuristic_arg.c_str());
+
+    // load set facts
+    std::ostringstream facts;
+  facts << "#defined fixed/2.\n";
+    for (auto const &m : MODES) facts << m << ".\n";
+    for (int i = 0; i < N; ++i) {
+      facts << "agent(" << i << ").";
+      facts << "position(" << i << "," << Q_from[i]->id << ").";
+      facts << "\n";
+    }
+
+    slot = new ASPHandle(this, args);
+
+    slot->ctl.add("base", {}, facts.str().c_str());
+    slot->ctl.load(encoding.c_str());
+    slot->ctl.ground({{"base", {}}}, [this](auto const &loc, char const *name, auto args, auto report) { ground_function(loc, name, args, report); });
+
+    slot->handle = slot->ctl.solve(Clingo::LiteralSpan{}, nullptr, false, true);
+    slot->solving = true;
+  }
+
+  calls += 1;
+  slot->handle.resume();
+  auto const &model = slot->handle.model();
+  if (!model) {
+    delete slot;
+    slot = nullptr;
+    return false;
+  }
+
+    for (auto const &atom : model.symbols(Clingo::ShowType::Shown)) {
+      if (atom.match("next", 2)) {
+        Q_to[atom.arguments()[0].number()] =
+            ins->G->V[atom.arguments()[1].number()];
+      }
+    }
+
+    for (int i = 0; i < N; ++i)  // safety: undecided agents stay put
+      if (Q_to[i] == nullptr) Q_to[i] = Q_from[i];
+    return true;
 }
 
 bool ASP::set_new_config(const Config &Q_from, Config &Q_to,
@@ -151,4 +206,23 @@ bool ASP::set_new_config(const Config &Q_from, Config &Q_to,
   for (int i = 0; i < N; ++i)  // safety: undecided agents stay put
     if (Q_to[i] == nullptr) Q_to[i] = Q_from[i];
   return true;
+}
+
+ASPHandle::ASPHandle(ASP *_owner, std::vector<char const *> const &args)
+  : owner(_owner), ctl(args), handle() {}
+
+ASPHandle::~ASPHandle(){
+  if (!solving) return;
+  try {
+    handle.cancel();
+    handle.get();
+    auto stats = ctl.statistics();
+    owner->total_time += stats["summary"]["times"]["total"];
+    owner->solving_time += stats["summary"]["times"]["solve"];
+    owner->variables += stats["problem"]["generator"]["vars"];
+    owner->constraints += stats["problem"]["generator"]["constraints"];
+    owner->enumerated_models += stats["summary"]["models"]["enumerated"];
+  } catch (...) {
+    // never throw from a destructor
+  }
 }

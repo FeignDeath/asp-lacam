@@ -105,6 +105,10 @@ int main(int argc, char *argv[])
       .help("ASP oneshot mode; runs one instance and returns stats (for debugging)")
       .default_value(false)
       .implicit_value(true);
+  program.add_argument("--reuse")
+      .help("keep one ASP solver per high-level node and resume it on revisit")
+      .default_value(false)
+      .implicit_value(true);
   try {
     program.parse_known_args(argc, argv);
   } catch (const std::runtime_error &err) {
@@ -162,6 +166,7 @@ int main(int argc, char *argv[])
   Planner::ASP_ENCODING = program.get<bool>("asp") ? std::string("encoding.lp") : std::string("");
   ASP::ONESHOT = program.get<bool>("oneshot") && !Planner::ASP_ENCODING.empty();
   ASP::MODES = {};
+  ASP::REUSE = program.get<bool>("reuse") && !Planner::ASP_ENCODING.empty();
   const auto opt = program.get<std::string>("opt");
   const auto heu = program.get<std::string>("heu");
   const auto swp = program.get<std::string>("swap");

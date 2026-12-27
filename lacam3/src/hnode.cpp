@@ -1,3 +1,4 @@
+#include "../include/asp.hpp"
 #include "../include/hnode.hpp"
 
 #include <algorithm>
@@ -18,7 +19,7 @@ HNode::HNode(Config _C, DistTable *D, HNode *_parent, int _g, int _h)
 {
   ++COUNT;
 
-  search_tree.push(new LNode());
+  if(!ASP::REUSE) search_tree.push(new LNode());
   const auto N = C.size();
 
   // update neighbor
@@ -43,7 +44,7 @@ HNode::HNode(Config _C, DistTable *D, HNode *_parent, int _g, int _h)
     // initialize
     for (auto i = 0; i < N; ++i) priorities[i] = (float)D->get(i, C[i]) / 10000;
   } else {
-    // dynamic priorities, akin to PIBT
+    // dynamic priorities, as in PIBT
     for (auto i = 0; i < N; ++i) {
       if (D->get(i, C[i]) != 0) {
         priorities[i] = parent->priorities[i] + 1;
@@ -65,6 +66,7 @@ HNode::~HNode()
     delete search_tree.front();
     search_tree.pop();
   }
+  if (asp_handle != nullptr) delete asp_handle;
 }
 
 LNode *HNode::get_next_lowlevel_node(std::mt19937 &MT)
