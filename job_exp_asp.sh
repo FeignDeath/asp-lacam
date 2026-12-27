@@ -7,7 +7,7 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --exclusive
 #SBATCH --time=12:00:00
-#SBATCH --array=0-18
+#SBATCH --array=0-30
 #SBATCH --output=~/slurm/%x-%a-%j.out
 #SBATCH --error=~/slurm/%x-%a-%j.err
 
@@ -46,6 +46,18 @@ VARIANTS=(
   asp-heu-sum-swap-pibt-static
   asp-heu-sum-swap-shortest-random
   asp-heu-sum-swap-shortest-static
+  asp-heu-pibt-reuse
+  asp-heu-pibt-swap-pibt-reuse
+  asp-heu-pibt-swap-shortest-reuse
+  asp-heu-sum-reuse
+  asp-heu-sum-swap-pibt-reuse
+  asp-heu-sum-swap-shortest-reuse
+  asp-opt-pibt-reuse
+  asp-opt-pibt-swap-pibt-reuse
+  asp-opt-pibt-swap-shortest-reuse
+  asp-opt-sum-reuse
+  asp-opt-sum-swap-pibt-reuse
+  asp-opt-sum-swap-shortest-reuse
 )
 
 VARIANT=${VARIANTS[$SLURM_ARRAY_TASK_ID]}

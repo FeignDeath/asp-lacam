@@ -1,0 +1,6 @@
+solver_name: "asp-heu-pibt-reuse"
+solver_options:
+  - "--asp"
+  - "--heu"
+  - "pibt"
+  - "--reuse"

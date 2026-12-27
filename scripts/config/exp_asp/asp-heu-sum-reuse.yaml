@@ -1,0 +1,6 @@
+solver_name: "asp-heu-sum-reuse"
+solver_options:
+  - "--asp"
+  - "--heu"
+  - "sum"
+  - "--reuse"

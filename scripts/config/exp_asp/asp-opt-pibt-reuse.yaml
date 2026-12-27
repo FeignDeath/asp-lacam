@@ -1,0 +1,6 @@
+solver_name: "asp-opt-pibt-reuse"
+solver_options:
+  - "--asp"
+  - "--opt"
+  - "pibt"
+  - "--reuse"
