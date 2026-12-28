@@ -1,0 +1,52 @@
+seed_end: 1
+maps:
+  - "ost003d"
+  - "random-32-32-20"
+seed_start: 1
+solver_options:
+  - "--asp"
+  - "--heu"
+  - "sum"
+  - "--swap"
+  - "shortest"
+  - "--reuse"
+  - "--priorities"
+  - "static"
+nthreads: 4
+git_hash: "6c66bf644190e2f6f2b449bb4641a8e39a69eb04"
+date: "2026-12-28T13-14-17.384"
+time_limit_sec: 60
+solver_name: "asp-heu-sum-swap-shortest-reuse-static"
+scen: "scen-random"
+env: |
+  Julia Version 1.13.5
+  Commit f7631d18750 (2026-12-10 07:42 UTC)
+  Build Info:
+    Official https://julialang.org release
+  Platform Info:
+    OS: Linux (x86_64-linux-gnu)
+        Ubuntu 26.04.1 LTS
+    uname: Linux 7.0.0-56-generic #56-Ubuntu SMP PREEMPT_DYNAMIC Mon Dec  7 15:38:14 UTC 2026 x86_64 unknown
+    CPU: Intel(R) Xeon(R) CPU E3-1260L v5 @ 2.90GHz: 
+                speed         user         nice          sys         idle          irq
+         #1  3602 MHz      19680 s          1 s        178 s     118497 s          0 s  
+         #2  3642 MHz      19489 s          2 s        176 s     118673 s          0 s  
+         #3  3889 MHz      19838 s          0 s        175 s     118343 s          0 s  
+         #4  3600 MHz      14227 s          3 s        163 s     123931 s          0 s  
+    Memory: 30.670944213867188 GB (30342.5703125 MB free)
+    Uptime: 138478.39 sec
+    Load Avg:  3.5  2.95  2.38
+    WORD_SIZE: 64
+    LLVM: libLLVM-20.1.8 (ORCJIT, skylake)
+    GC: Built with stock GC
+  Threads: 4 default, 1 interactive, 4 GC (on 4 virtual cores)
+  Environment:
+    MODULESHOME = /usr/share/modules
+    HOME = /home/fkratzsch
+    TERM = xterm-256color
+    PATH = /home/fkratzsch/.juliaup/bin:/home/fkratzsch/miniconda3/envs/clingo/bin:/home/fkratzsch/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+    MODULEPATH = /hpc/spack/share/site-modules:/usr/share/modules/modulefiles
+  
+num_min_agents: 30
+num_max_agents: 360
+num_interval_agents: 30
