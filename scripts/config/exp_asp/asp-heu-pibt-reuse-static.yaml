@@ -1,0 +1,8 @@
+solver_name: "asp-heu-pibt-reuse-static"
+solver_options:
+  - "--asp"
+  - "--heu"
+  - "pibt"
+  - "--reuse"
+  - "--priorities"
+  - "static"

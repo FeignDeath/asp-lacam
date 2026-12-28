@@ -9,9 +9,12 @@ Sections:
   2 opt    : all opt approaches (swap handling comparison)
   3 heu    : all heu approaches (swap handling comparison)
   4        : heu-sum + heu-sum-swap-shortest, each with static/random on top
+  5 reuse  : heu-pibt/heu-sum/opt-pibt/opt-sum vs their -reuse counterparts
+  6        : heu-sum vs its reuse variants
 
-Approaches with static or random flags are excluded in sections 1-3;
-section 4 adds them on top of the base heu-sum approaches.
+Approaches with static, random, or reuse flags are excluded in sections 1-4;
+section 4 adds static/random on top of the base heu-sum approaches,
+section 5 compares the reuse variants with their non-reuse counterparts.
 """
 
 import glob
@@ -65,8 +68,12 @@ METRICS = [
 
 # --- sections ---------------------------------------------------------------
 # each section: (output image, figure title, solvers to include)
-def no_static_random(solvers):
-    return [s for s in solvers if "static" not in s and "random" not in s]
+def no_flags(solvers):
+    return [
+        s
+        for s in solvers
+        if "static" not in s and "random" not in s and "reuse" not in s
+    ]
 
 
 SECTIONS = [
@@ -78,12 +85,12 @@ SECTIONS = [
     (
         "results_2_opt.png",
         "All opt approaches (swap handling)",
-        no_static_random([s for s in SOLVERS if "-opt" in s]),
+        no_flags([s for s in SOLVERS if "-opt" in s]),
     ),
     (
         "results_3_heu.png",
         "All heu approaches (swap handling)",
-        no_static_random([s for s in SOLVERS if "-heu" in s]),
+        no_flags([s for s in SOLVERS if "-heu" in s]),
     ),
     (
         "results_4_heu_sum_flags.png",
@@ -95,6 +102,30 @@ SECTIONS = [
             "asp-heu-sum-random",
             "asp-heu-sum-swap-shortest-static",
             "asp-heu-sum-swap-shortest-random",
+        ],
+    ),
+    (
+        "results_5_reuse.png",
+        "Grounding reuse vs non-reuse",
+        [
+            "asp-heu-pibt",
+            "asp-heu-pibt-reuse",
+            "asp-heu-sum",
+            "asp-heu-sum-reuse",
+            "asp-opt-pibt",
+            "asp-opt-pibt-reuse",
+            "asp-opt-sum",
+            "asp-opt-sum-reuse",
+        ],
+    ),
+    (
+        "results_6_heu_sum_reuse.png",
+        "heu-sum vs its reuse variants",
+        [
+            "asp-heu-sum",
+            "asp-heu-sum-reuse",
+            "asp-heu-sum-swap-pibt-reuse",
+            "asp-heu-sum-swap-shortest-reuse",
         ],
     ),
 ]

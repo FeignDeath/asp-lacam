@@ -1,0 +1,10 @@
+solver_name: "asp-heu-sum-swap-shortest-reuse-static"
+solver_options:
+  - "--asp"
+  - "--heu"
+  - "sum"
+  - "--swap"
+  - "shortest"
+  - "--reuse"
+  - "--priorities"
+  - "static"

@@ -1,0 +1,8 @@
+solver_name: "asp-opt-pibt-reuse-static"
+solver_options:
+  - "--asp"
+  - "--opt"
+  - "pibt"
+  - "--reuse"
+  - "--priorities"
+  - "static"

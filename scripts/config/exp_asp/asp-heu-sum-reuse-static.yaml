@@ -1,0 +1,8 @@
+solver_name: "asp-heu-sum-reuse-static"
+solver_options:
+  - "--asp"
+  - "--heu"
+  - "sum"
+  - "--reuse"
+  - "--priorities"
+  - "static"

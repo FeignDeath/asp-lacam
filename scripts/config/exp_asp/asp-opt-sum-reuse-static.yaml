@@ -1,0 +1,8 @@
+solver_name: "asp-opt-sum-reuse-static"
+solver_options:
+  - "--asp"
+  - "--opt"
+  - "sum"
+  - "--reuse"
+  - "--priorities"
+  - "static"
